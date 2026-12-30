@@ -1,0 +1,60 @@
+============================================================================
+SWYNEX TECHNOLOGIES - VLSI DESIGN INTERNSHIP - TASK 01 VALIDATION LOG
+Run Timestamp : 2026-12-30T20:42:14+05:30
+Runtime       : Windows PowerShell 5.1.26100.10068
+Data Notice   : Synthetic / fictional practice data only
+Boolean Spec  : output_y = (~reset) & enable & input_a & input_b
+============================================================================
+
+[1] ORIGINAL INPUT INTEGRITY (SHA-256)
+    practice-data.csv | data_rows=16 | SHA256=7A358BD7251C17477E35B2C593C00665E767CE73EBF6ADB126824E3466DD7DD9
+    data-dictionary.csv | data_rows=6 | SHA256=D94EC6ED805241EF5EEF3900079EFD24127A9F59687FB08859230598EA188862
+    validation-template.csv | data_rows=3 | SHA256=93CC6C97C1BF459218EE5C716788B063B0240BB67BA1F52E2925FC3B3B94D5E7
+
+[2] EXHAUSTIVE COMBINATIONAL TRUTH TABLE CHECK (practice-data.csv)
+    T01 (m 0) | r=0 e=0 a=0 b=0 | exp=0 obs=0 | PASS | Controller disabled (enable=0 forces output low)
+    T02 (m 1) | r=0 e=0 a=0 b=1 | exp=0 obs=0 | PASS | Controller disabled (enable=0 forces output low)
+    T03 (m 2) | r=0 e=0 a=1 b=0 | exp=0 obs=0 | PASS | Controller disabled (enable=0 forces output low)
+    T04 (m 3) | r=0 e=0 a=1 b=1 | exp=0 obs=0 | PASS | Controller disabled (enable=0 forces output low)
+    T05 (m 4) | r=0 e=1 a=0 b=0 | exp=0 obs=0 | PASS | Enabled AND evaluation (0 & 0 = 0)
+    T06 (m 5) | r=0 e=1 a=0 b=1 | exp=0 obs=0 | PASS | Enabled AND evaluation (0 & 1 = 0)
+    T07 (m 6) | r=0 e=1 a=1 b=0 | exp=0 obs=0 | PASS | Enabled AND evaluation (1 & 0 = 0)
+    T08 (m 7) | r=0 e=1 a=1 b=1 | exp=1 obs=1 | PASS | Enabled AND evaluation (1 & 1 = 1)
+    T09 (m 8) | r=1 e=0 a=0 b=0 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    T10 (m 9) | r=1 e=0 a=0 b=1 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    T11 (m10) | r=1 e=0 a=1 b=0 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    T12 (m11) | r=1 e=0 a=1 b=1 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    T13 (m12) | r=1 e=1 a=0 b=0 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    T14 (m13) | r=1 e=1 a=0 b=1 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    T15 (m14) | r=1 e=1 a=1 b=0 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    T16 (m15) | r=1 e=1 a=1 b=1 | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+    Summary: rows=16, duplicate_ids=0, mismatches=0, asserted_minterms=m7
+
+[3] SYNTHETIC EDGE-CASE CHECK (synthetic-edge-cases.csv)
+    S01 [SYNTHETIC_EDGE_CASE] | r='0' e='' a='1' b='1' | exp=ERROR_MISSING_INPUT obs=ERROR_MISSING_INPUT | PASS | Field 'enable' is empty/missing (not coerced to 0)
+    S02 [SYNTHETIC_EDGE_CASE] | r='0' e='1' a='2' b='1' | exp=ERROR_CONSTRAINT_VIOLATION obs=ERROR_CONSTRAINT_VIOLATION | PASS | Field 'input_a' value '2' violates domain {0,1}
+    S03 [SYNTHETIC_EDGE_CASE] | r='X' e='1' a='1' b='0' | exp=ERROR_CONSTRAINT_VIOLATION obs=ERROR_CONSTRAINT_VIOLATION | PASS | Field 'reset' value 'X' violates domain {0,1}
+    S04 [SYNTHETIC_EDGE_CASE] | r='0' e='1' a='1' b='' | exp=ERROR_MISSING_INPUT obs=ERROR_MISSING_INPUT | PASS | Field 'input_b' is empty/missing (not coerced to 0)
+    S05 [SYNTHETIC_EDGE_CASE] | r='0' e='1' a='1' b='1' | exp=1 obs=1 | PASS | Enabled AND evaluation (1 & 1 = 1)
+    S06 [SYNTHETIC_EDGE_CASE] | r='1' e='1' a='1' b='1' | exp=0 obs=0 | PASS | Active-high reset overrides enable and inputs
+
+[4] SYNCHRONOUS CLOCKED SIMULATION (posedge clk, active-high sync reset)
+    C0 | prev_y=0 -> r=1 e=0 a=0 b=0 | exp_next_y=0 obs_next_y=0 | PASS | Startup reset cycle 1
+    C1 | prev_y=0 -> r=1 e=0 a=0 b=0 | exp_next_y=0 obs_next_y=0 | PASS | Startup reset cycle 2
+    C2 | prev_y=0 -> r=0 e=1 a=1 b=0 | exp_next_y=0 obs_next_y=0 | PASS | Enabled AND (1 & 0 = 0)
+    C3 | prev_y=0 -> r=0 e=1 a=1 b=1 | exp_next_y=1 obs_next_y=1 | PASS | Enabled AND (1 & 1 = 1)
+    C4 | prev_y=1 -> r=0 e=1 a=1 b=1 | exp_next_y=1 obs_next_y=1 | PASS | Sustained asserted output
+    C5 | prev_y=1 -> r=1 e=1 a=1 b=1 | exp_next_y=0 obs_next_y=0 | PASS | Reset override while e=a=b=1
+    C6 | prev_y=0 -> r=0 e=1 a=1 b=1 | exp_next_y=1 obs_next_y=1 | PASS | Re-assert after reset released
+    C7 | prev_y=1 -> r=0 e=0 a=1 b=1 | exp_next_y=0 obs_next_y=0 | PASS | Disable clears output to 0 (not hold)
+    Summary: cycles=8, mismatches=0
+
+[5] VALIDATION SUMMARY
+    Passed : 8 / 8
+    Failed : 0 / 8
+    Outputs written:
+      - working_outputs/truth-table.csv
+      - working_outputs/validation-results.csv
+      - working_outputs/validation-log.txt
+      - working_outputs/workflow-trace.txt
+============================================================================

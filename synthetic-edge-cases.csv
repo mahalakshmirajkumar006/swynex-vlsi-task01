@@ -1,0 +1,7 @@
+case_id,data_source,reset,enable,input_a,input_b,expected_behavior,notes
+S01,SYNTHETIC_EDGE_CASE,0,,1,1,ERROR_MISSING_INPUT,Empty enable field; must NOT be silently coerced to 0
+S02,SYNTHETIC_EDGE_CASE,0,1,2,1,ERROR_CONSTRAINT_VIOLATION,Non-binary value input_a=2 violates 1-bit domain {0;1}
+S03,SYNTHETIC_EDGE_CASE,X,1,1,0,ERROR_CONSTRAINT_VIOLATION,Non-binary literal reset=X invalid in strict 2-state CSV input
+S04,SYNTHETIC_EDGE_CASE,0,1,1,,ERROR_MISSING_INPUT,Trailing empty input_b field; must NOT be silently coerced to 0
+S05,SYNTHETIC_EDGE_CASE,0,1,1,1,1,Synthetic sanity repeat of active-high output condition (equivalent to T08)
+S06,SYNTHETIC_EDGE_CASE,1,1,1,1,0,Synthetic reset-override check confirming reset dominates enable/inputs (equivalent to T16)

@@ -1,0 +1,22 @@
+ORIGINAL-TO-OUTPUT WORKFLOW TRACE (2026-12-30T20:42:14+05:30)
+----------------------------------------------------------------------------
+Original inputs (read-only, unmodified):
+  original_inputs/practice-data.csv | data_rows=16 | SHA256=7A358BD7251C17477E35B2C593C00665E767CE73EBF6ADB126824E3466DD7DD9
+  original_inputs/data-dictionary.csv | data_rows=6 | SHA256=D94EC6ED805241EF5EEF3900079EFD24127A9F59687FB08859230598EA188862
+  original_inputs/validation-template.csv | data_rows=3 | SHA256=93CC6C97C1BF459218EE5C716788B063B0240BB67BA1F52E2925FC3B3B94D5E7
+
+Transformation steps executed:
+  1. Verified SHA-256 checksums of original_inputs/*.csv (kept untouched).
+  2. Loaded data dictionary constraints: case_id=text, signals in {0,1}, no blank coercion.
+  3. Evaluated Y = (~reset) & enable & input_a & input_b across all 16 practice rows.
+  4. Evaluated 6 clearly labeled synthetic edge cases (synthetic-edge-cases.csv).
+  5. Executed 8-cycle synchronous clocked simulation (active-high sync reset, posedge clk).
+  6. Exported working_outputs/truth-table.csv, validation-results.csv, and validation-log.txt.
+
+Generated working outputs (separate from originals):
+  working_outputs/synthetic-edge-cases.csv | SHA256=A8F44C6F01EEC57412A86FA744DBC79DD2C830BEA6D11ABCA9EE90DC4D77C528
+  working_outputs/truth-table.csv | SHA256=C2C8B5A93DE6E601990DD33E2085D3401BA490A9C1A399F54D8E43D83C814CCE
+  working_outputs/validation-results.csv | SHA256=4EDE8D87782EEF1F47E422E35DAA2BB8B7392D278E02F63CA8285C684D33BFBC
+  working_outputs/validation-log.txt | SHA256=F0025278E84C64169967FBAA138FD470D3841DFE3459541F37C8C2EECF580B49
+
+Final validation tally: 8/8 PASS, 0 FAIL
